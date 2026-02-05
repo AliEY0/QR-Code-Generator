@@ -31,6 +31,15 @@ int convertBinStringToInt(std::string str){
     }
     return ans;
 }
+std::string convertCharToBinary_8(char c){
+    int val = (int)c;
+    std::string res = "";
+    for(int i = 7; i >= 0; i--){
+        res += ((val & (1 << i)) ? '1' : '0');
+    }
+
+    return res;
+}
 
 void TranslateBinaryToFiniteFieldReprentation(){
     std::vector<int> nums = GenerateFiniteFieldReprentation();
@@ -43,6 +52,19 @@ void TranslateBinaryToFiniteFieldReprentation(){
     std::cout << "\n";
 }
 
+std::string TransformData(std::string str){
+    std::vector<std::string> vs;
+    std::string fullCoding = "";
+    for(int i = 0; i < str.size(); i++){
+        vs.push_back(convertCharToBinary_8(str[i]));
+    }
+    for(std::string str : vs){
+        //std::cout << str <<"\n";
+        fullCoding += str;
+    }
+    std::cout << fullCoding << "\n";
+    return "";
+}
 int main() {
     
     //galoisField();
@@ -60,6 +82,6 @@ int main() {
     std::cout << convertBinStringToInt("01000001") << "\n";
     */
     TranslateBinaryToFiniteFieldReprentation();
-
+    TransformData("ABCD");
     return 0;
 }
