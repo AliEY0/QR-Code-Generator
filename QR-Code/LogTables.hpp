@@ -10,7 +10,7 @@ private:
     
     
 public:
-    void printTable(std::vector<int> table);
+    void printTable(std::vector<int> table,  int type);
     std::vector<int> Log;
     std::vector<int> AntiLog;
     LogTables();

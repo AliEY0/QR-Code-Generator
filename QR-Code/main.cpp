@@ -24,6 +24,8 @@ std::string convertCharToBinary_8(char c){
 
 int main() {
     LogTables log {};
-    log.printTable(log.Log);
+    log.printTable(log.Log, 1);
+    log.printTable(log.AntiLog, 0);
+    
     return 0;
 }

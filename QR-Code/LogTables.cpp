@@ -1,9 +1,15 @@
 #include "LogTables.hpp"
 #include <iostream>
+#include <utility>
+#include <algorithm>
 
-void LogTables::printTable(std::vector<int> table){
+
+void LogTables::printTable(std::vector<int> table, int type){
     for(int i = 0; i < table.size(); i++){
-        std::cout << 2<<"^" <<i << " = " << table[i]  << "\n";
+        if(type)
+            std::cout << 2<<"^" <<i << " = " << table[i]  << "\n";
+        else
+            std::cout << "Integer: " <<i << " = " << table[i]  << "\n";
     }
 }
 void LogTables::generateLog(){
@@ -15,7 +21,19 @@ void LogTables::generateLog(){
     }    
 }
 void LogTables::generateAntiLog(){
-
+    std::vector<std::pair<int, int>> vpii;
+    int n = 1;
+    for(int i = 0; i < 256; i++){
+        vpii.push_back({i, n});
+        n<<=1;
+        if(n > 255) n = (n ^ 285);
+    }    
+    std::sort(vpii.begin(), vpii.end(), [](std::pair<int, int> &left, std::pair<int, int> &right) {
+        return left.second < right.second;
+    });
+    for(int i = 0; i < vpii.size(); i++){
+        AntiLog.push_back(vpii[i].first);
+    }
 }
 LogTables::LogTables()
 {
