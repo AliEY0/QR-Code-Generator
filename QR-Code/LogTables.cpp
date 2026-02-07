@@ -34,6 +34,10 @@ void LogTables::generateAntiLog(){
     for(int i = 0; i < vpii.size(); i++){
         AntiLog.push_back(vpii[i].first);
     }
+    //AntiLog.erase(AntiLog.begin());
+    AntiLog[1] = 0;
+    AntiLog[0] = 0;
+    
 }
 LogTables::LogTables()
 {

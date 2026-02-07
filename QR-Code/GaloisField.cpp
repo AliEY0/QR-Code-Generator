@@ -11,3 +11,7 @@ void GaloisField::set(int x){
 int GaloisField::get(){
     return val;
 }
+
+GaloisField operator+(GaloisField otherGF){
+     + otherGF.get();
+}
