@@ -39,6 +39,11 @@ void LogTables::generateAntiLog(){
     AntiLog[0] = 0;
     
 }
+int LogTables::Mul(int a, int b) {
+        if(a == 0 || b == 0) return 0;
+        return AntiLog[(Log[a] ^ Log[b]) % 255];
+}
+
 LogTables::LogTables()
 {
     generateLog();

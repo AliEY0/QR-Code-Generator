@@ -13,6 +13,7 @@ public:
     void printTable(std::vector<int> table,  int type);
     std::vector<int> Log;
     std::vector<int> AntiLog;
+    int Mul(int a, int b);
     LogTables();
     ~LogTables();
 };
