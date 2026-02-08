@@ -2,7 +2,7 @@
 #include <cmath>
 #include <vector>
 #include "LogTables.hpp"
-
+#include "Matrix.hpp"
 std::vector<int> generatorPolynomial_16 {1, 59, 13, 104, 189, 68, 209, 30, 8, 163, 65, 41, 229, 98, 50, 36, 59};
 
 
@@ -191,32 +191,24 @@ std::vector<int> InterLeaveDataAndECC(std::vector<std::vector<std::string>> vs, 
     return Interleave;
 }
 
-void FixFinalString(std::vector<int> vi){
+std::string FixFinalString(std::string message){
     std::string str = "";
-    for(int i = 0; i < vi.size(); i++){
-        str += convertCharToBinary_8((char)vi[i]);
+    std::string encodedMessage =  createEncodedMessageWord(message);
+    std::vector<std::vector<std::string>> encodedDataCodeWords = DividedIntoBlocks(encodedMessage);
+    std::vector<int> interleaveData =  InterLeaveDataAndECC(encodedDataCodeWords, GetECPoly(encodedDataCodeWords));
+
+    for(int i = 0; i < interleaveData.size(); i++){
+        str += convertCharToBinary_8((char)interleaveData[i]);
     }
     str += "0000000";
-    std::cout << str << "\n";
-    std::cout << str.size() << "\n";
+    return str;
 }
 int main() {
-    LogTables log {};
     std::string message = "https://www.qrcode.com/";
-    //createEncodedMessageWord(message);
-    std::vector<std::string> vsGroups(4);
-    std::string encodedMessage =  createEncodedMessageWord(message);
-    /*
-    std::cout << encodedMessage << "\n";
-    std::cout << encodedMessage.size() << "\n";
-    std::cout << encodedMessage.size() / 8 << "\n";
-    */
-    //GetECPoly(DividedIntoBlocks(encodedMessage));
-    //std::cout << encodedMessage << "\n";
+    std::cout << FixFinalString(message) << "\n";
 
-    std::vector<std::vector<std::string>> encodedDataCodeWords = DividedIntoBlocks(encodedMessage);
-    
-    std::vector<int> interleaveData =  InterLeaveDataAndECC(encodedDataCodeWords, GetECPoly(encodedDataCodeWords));
-    FixFinalString(interleaveData);
+    Matrix qr {message};
+
+
     return 0;
 }
