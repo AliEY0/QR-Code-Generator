@@ -115,18 +115,7 @@ std::vector<int> multiplyBlock(std::vector<std::string> vs){
         multPolynomial(messagePolynomial, 16);
         multPolynomial(ccgeneratorPolynomial_16, 8);
 
-        std::cout << messagePolynomial.size() << "-\n";
-        for(int i = 0; i < messagePolynomial.size(); i++){
-            std::cout << messagePolynomial[i] << ", ";
-        }
-        std::cout << "\n" << ccgeneratorPolynomial_16.size() << "-\n";
-        std::vector<int> alpha = log.TranslateIntToAlpha(messagePolynomial);
-        std::cout << alpha.size() << "size\n";
-        for(int i = 0; i < alpha.size(); i++){
-            std::cout << alpha[i] << ", ";
-        }
-
-        std::cout << "\n" << ccgeneratorPolynomial_16.size() << "-\n";
+      
 
 
        for (int round = 0; round < 9; round++) {
@@ -134,14 +123,10 @@ std::vector<int> multiplyBlock(std::vector<std::string> vs){
             for(int j = 0; j < ccgeneratorPolynomial_16.size() - 8; j++) {
                 tempGenerator[j] =((log.AntiLog[tempGenerator[j]] + log.AntiLog[messagePolynomial[0]]) % 255);
                 tempGenerator[j] = log.Log[tempGenerator[j]];
-                std::cout << tempGenerator[j] << ", ";
             }
-            std::cout << "\n";
             for (int j = 0; j < ccgeneratorPolynomial_16.size(); j++) {
                 messagePolynomial[j] = (messagePolynomial[j] ^ tempGenerator[j]);
-                std::cout << messagePolynomial[j] << ", ";
             }
-            std::cout << "\n";
             messagePolynomial.erase(messagePolynomial.begin());
         }
         std::vector<int> ans;
@@ -153,19 +138,38 @@ std::vector<int> multiplyBlock(std::vector<std::string> vs){
 
 
 void GetECPoly(std::vector<std::vector<std::string>> vs){
-    /*
+    
     for(int i = 0; i < vs.size(); i++){
         for(int j = 0; j < vs[i].size(); j++){
             std::cout << convertBin8StringToInt(vs[i][j]) << ", ";
         }
         std::cout << "\n";
     }
-    */
+    
     std::vector<int> vi_1 =multiplyBlock(vs[0]);
+    
+    std::vector<int> vi_2 =multiplyBlock(vs[1]);
+    std::vector<int> vi_3 =multiplyBlock(vs[2]);
+    std::vector<int> vi_4 =multiplyBlock(vs[3]);
     
     std::cout << "\n";
     for(int i = 0; i < vi_1.size(); i++){
         std::cout << vi_1[i] << ", ";
+    }
+    std::cout << "\n";
+    std::cout << "\n";
+    for(int i = 0; i < vi_2.size(); i++){
+        std::cout << vi_2[i] << ", ";
+    }
+    std::cout << "\n";
+    std::cout << "\n";
+    for(int i = 0; i < vi_3.size(); i++){
+        std::cout << vi_3[i] << ", ";
+    }
+    std::cout << "\n";
+    std::cout << "\n";
+    for(int i = 0; i < vi_4.size(); i++){
+        std::cout << vi_4[i] << ", ";
     }
     std::cout << "\n";
 
@@ -184,7 +188,7 @@ int main() {
 
 
 
-    std::cout << message.size() << "\n";
+   
     std::string encodedMessage =  createEncodedMessageWord(message);
     /*
     std::cout << encodedMessage << "\n";
@@ -192,7 +196,7 @@ int main() {
     std::cout << encodedMessage.size() / 8 << "\n";
     */
     GetECPoly(DividedIntoBlocks(encodedMessage));
-    std::cout << encodedMessage << "\n";
+    //std::cout << encodedMessage << "\n";
 
 
 
