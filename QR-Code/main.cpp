@@ -30,6 +30,7 @@ std::string createEncodedMessageWord(std::string message){
     std::string Mode = "0100";
     std::string Terminator = "0000";
     std::string CharacterCount = convertCharToBinary_8((char)messageSize);
+    std::cout << messageSize << " size\n";
     EncodedString = Mode + CharacterCount;
     std::vector<std::string> EncodedData;
     for(int i = 0; i < messageSize; i++){
@@ -110,13 +111,8 @@ std::vector<int> multiplyBlock(std::vector<std::string> vs){
         for(int i = 0; i < vs.size(); i++){
             messagePolynomial.push_back(convertBin8StringToInt(vs[i]));
         }
-       
-
         multPolynomial(messagePolynomial, 16);
         multPolynomial(ccgeneratorPolynomial_16, 8);
-
-      
-
 
        for (int round = 0; round < 9; round++) {
             std::vector<int> tempGenerator = ccgeneratorPolynomial_16;
@@ -137,45 +133,71 @@ std::vector<int> multiplyBlock(std::vector<std::string> vs){
 }
 
 
-void GetECPoly(std::vector<std::vector<std::string>> vs){
-    
+std::vector<std::vector<int>> GetECPoly(std::vector<std::vector<std::string>> vs){
+    /*
     for(int i = 0; i < vs.size(); i++){
         for(int j = 0; j < vs[i].size(); j++){
             std::cout << convertBin8StringToInt(vs[i][j]) << ", ";
         }
         std::cout << "\n";
     }
-    
+    */
+
     std::vector<int> vi_1 =multiplyBlock(vs[0]);
     
     std::vector<int> vi_2 =multiplyBlock(vs[1]);
     std::vector<int> vi_3 =multiplyBlock(vs[2]);
     std::vector<int> vi_4 =multiplyBlock(vs[3]);
+    std::vector<std::vector<int>> vvi {{vi_1}, {vi_2}, {vi_3}, {vi_4}};    
     
-    std::cout << "\n";
-    for(int i = 0; i < vi_1.size(); i++){
-        std::cout << vi_1[i] << ", ";
+    //std::cout << "------------------\n";
+    /*
+    for(int i = 0; i < vvi.size(); i++){
+        for(int j = 0; j < vvi[i].size(); j++){
+            std::cout << vvi[i][j] << ", ";
+        }
+        std::cout << "\n";
     }
-    std::cout << "\n";
-    std::cout << "\n";
-    for(int i = 0; i < vi_2.size(); i++){
-        std::cout << vi_2[i] << ", ";
-    }
-    std::cout << "\n";
-    std::cout << "\n";
-    for(int i = 0; i < vi_3.size(); i++){
-        std::cout << vi_3[i] << ", ";
-    }
-    std::cout << "\n";
-    std::cout << "\n";
-    for(int i = 0; i < vi_4.size(); i++){
-        std::cout << vi_4[i] << ", ";
-    }
-    std::cout << "\n";
-
+    */
+    return vvi;
 }
 
 
+std::vector<int> InterLeaveDataAndECC(std::vector<std::vector<std::string>> vs, std::vector<std::vector<int>> vvi){
+    std::vector<int> data;
+    std::vector<int> dataECC;
+    std::vector<int> Interleave;
+
+    for(int i = 0; i < vs[0].size(); i++){
+        for(int j = 0; j < 4; j++){
+            data.push_back(convertBin8StringToInt(vs[j][i]));
+        }
+    }
+    for(int i = 0; i < vvi[0].size(); i++){
+        for(int j = 0; j < 4; j++){
+            dataECC.push_back(vvi[j][i]);
+        }
+    }
+    
+    for(int x : data) Interleave.push_back(x);
+    for(int x : dataECC) Interleave.push_back(x);
+    /*
+    std::cout << "--------\n";
+    for(int x : Interleave){
+        std::cout << x << ", ";
+    }
+    std::cout << "--------\n";
+    */
+    return Interleave;
+}
+
+void FixFinalString(std::vector<int> vi){
+    std::string str = "";
+    for(int i = 0; i < vi.size(); i++){
+        str += convertCharToBinary_8((char)vi[i]);
+    }
+    std::cout << str << "\n";
+}
 int main() {
     LogTables log {};
     std::string message = "https://www.qrcode.com/";
@@ -195,11 +217,12 @@ int main() {
     std::cout << encodedMessage.size() << "\n";
     std::cout << encodedMessage.size() / 8 << "\n";
     */
-    GetECPoly(DividedIntoBlocks(encodedMessage));
+    //GetECPoly(DividedIntoBlocks(encodedMessage));
     //std::cout << encodedMessage << "\n";
 
+    std::vector<std::vector<std::string>> encodedDataCodeWords = DividedIntoBlocks(encodedMessage);
 
-
-    
+    std::vector<int> interleaveData =  InterLeaveDataAndECC(encodedDataCodeWords, GetECPoly(encodedDataCodeWords));
+    FixFinalString(interleaveData);
     return 0;
 }
