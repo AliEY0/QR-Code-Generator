@@ -34,6 +34,18 @@ void Matrix::AddSeperators(int startRow, int startCol, int length, bool horizont
             matrix[startRow + i][startCol] = 2;
     }
 }
+void Matrix::AddAlignmentPattern(int startRow, int startCol, int length){
+    for(int i  = 0; i < length; i++)
+        matrix[startRow][i + startCol] = 3;
+    for(int i  = 0; i < length; i++)
+        matrix[startRow + i][startCol] = 3;
+    for(int i  = 0; i < length; i++)
+        matrix[startRow + i][startCol+(length - 1)] = 3;
+    for(int i  = 0; i < length; i++)
+        matrix[startRow+(length - 1)][startCol + i] = 3;
+    
+    matrix[(startRow + length / 2)][(startCol + length / 2)] = 3;
+}
 
 void Matrix::generate(){
     AddFinderPatterns(0, 0, 7, false);
@@ -54,7 +66,7 @@ void Matrix::generate(){
 
     AddSeperators(7, 25, 8, true);
     AddSeperators(0, 25, 8, false);
-    
+    AddAlignmentPattern(24, 24, 5);
     //AddFinderPatterns(0, 0, 7);
     
     
