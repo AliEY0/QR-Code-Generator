@@ -1,4 +1,4 @@
 all:
-	g++ main.cpp LogTables.cpp GaloisField.cpp -o main
+	g++ main.cpp LogTables.cpp  -o main
 	./main
 	rm main
