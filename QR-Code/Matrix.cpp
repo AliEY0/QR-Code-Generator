@@ -47,6 +47,21 @@ void Matrix::AddAlignmentPattern(int startRow, int startCol, int length){
     matrix[(startRow + length / 2)][(startCol + length / 2)] = 3;
 }
 
+void Matrix::AddTimingPattern(int length){
+    for(int i = 0; i < length; i++){
+        if(i % 2 == 0)
+            matrix[6][8 +i] = 2;
+        else
+            matrix[6][8 +i] = 4;
+    }
+    for(int i = 0; i < length; i++){
+        if(i % 2 == 0)
+            matrix[8+i][6] = 2;
+        else
+            matrix[8+i][6] = 4;
+    }
+}
+
 void Matrix::generate(){
     AddFinderPatterns(0, 0, 7, false);
     AddFinderPatterns(33- 7,  0, 7, false);
@@ -69,7 +84,7 @@ void Matrix::generate(){
     AddAlignmentPattern(24, 24, 5);
     //AddFinderPatterns(0, 0, 7);
     
-    
+    AddTimingPattern(17);
     
     printTerminal();
 }
