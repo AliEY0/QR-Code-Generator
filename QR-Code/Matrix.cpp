@@ -1,7 +1,73 @@
 #include "Matrix.hpp"
+#include <SDL2/SDL.h>
+
+void Matrix::printTerminal(){
+    int som = 0;
+    for(int i = 0; i < 33; i++){
+        som+=33;
+        for(int j = 0; j < 33; j++)
+            std::cout << matrix[i][j];
+        std::cout << "\n";
+    }
+    std::cout << som << "\n";
+}
+
+void Matrix::AddFinderPatterns(int startRow, int startCol, int length, bool square){
+    for(int i  = 0; i < length; i++)
+        matrix[startRow][i + startCol] = 1;
+    for(int i  = 0; i < length; i++)
+        matrix[startRow + i][startCol] = 1;
+    for(int i  = 0; i < length; i++)
+        matrix[startRow + i][startCol+(length - 1)] = 1;
+    for(int i  = 0; i < length; i++)
+        matrix[startRow+(length - 1)][startCol + i] = 1;
+    
+    if(square)
+        matrix[(startRow + length / 2)][(startCol + length / 2)] = 1;
+}
+void Matrix::AddSeperators(int startRow, int startCol, int length, bool horizontal){
+    if(horizontal){
+        for(int i  = 0; i < length; i++)
+            matrix[startRow][i + startCol] = 2;
+    }else{
+        for(int i  = 0; i < length; i++)
+            matrix[startRow + i][startCol] = 2;
+    }
+}
+
+void Matrix::generate(){
+    AddFinderPatterns(0, 0, 7, false);
+    AddFinderPatterns(33- 7,  0, 7, false);
+    AddFinderPatterns(0,  33-7, 7, false);
+    
+
+    AddFinderPatterns(2, 2, 3, true);
+    AddFinderPatterns(28, 2, 3, true);
+    AddFinderPatterns(2, 28, 3, true);
+    
+
+    AddSeperators(7, 0, 8, true);
+    AddSeperators(0, 7, 8, false);
+    
+    AddSeperators(25, 0, 8, true);
+    AddSeperators(25, 7, 8, false);
+
+    AddSeperators(7, 25, 8, true);
+    AddSeperators(0, 25, 8, false);
+    
+    //AddFinderPatterns(0, 0, 7);
+    
+    
+    
+    printTerminal();
+}
+
 
 Matrix::Matrix(std::string msg)
 {
+    matrix = std::vector<std::vector<int>>(33, std::vector<int>(33, 0));
     message = msg;
-    std::cout << message << "\n";
+    generate();
 }
+
+

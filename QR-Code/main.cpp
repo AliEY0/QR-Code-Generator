@@ -208,7 +208,7 @@ int main() {
     std::cout << FixFinalString(message) << "\n";
 
     Matrix qr {message};
-
+    std::vector<std::vector<int>> mat(33, std::vector<int>(33, 0));
 
     return 0;
 }
