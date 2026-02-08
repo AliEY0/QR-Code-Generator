@@ -196,21 +196,15 @@ void FixFinalString(std::vector<int> vi){
     for(int i = 0; i < vi.size(); i++){
         str += convertCharToBinary_8((char)vi[i]);
     }
+    str += "0000000";
     std::cout << str << "\n";
+    std::cout << str.size() << "\n";
 }
 int main() {
     LogTables log {};
     std::string message = "https://www.qrcode.com/";
     //createEncodedMessageWord(message);
-
-   
-
-   
     std::vector<std::string> vsGroups(4);
-
-
-
-   
     std::string encodedMessage =  createEncodedMessageWord(message);
     /*
     std::cout << encodedMessage << "\n";
@@ -221,7 +215,7 @@ int main() {
     //std::cout << encodedMessage << "\n";
 
     std::vector<std::vector<std::string>> encodedDataCodeWords = DividedIntoBlocks(encodedMessage);
-
+    
     std::vector<int> interleaveData =  InterLeaveDataAndECC(encodedDataCodeWords, GetECPoly(encodedDataCodeWords));
     FixFinalString(interleaveData);
     return 0;
