@@ -61,7 +61,15 @@ void Matrix::AddTimingPattern(int length){
             matrix[8+i][6] = 4;
     }
 }
-
+void Matrix::ReserveFormatInfo(int startRow, int startCol, int length, bool horizontal){
+    if(horizontal){
+        for(int i  = 0; i < length; i++)
+            matrix[startRow][i + startCol] = 5;
+    }else{
+        for(int i  = 0; i < length; i++)
+            matrix[startRow + i][startCol] = 5;
+    }
+}
 void Matrix::generate(){
      
     AddFinderPatterns(0, 0, 7, false);
@@ -76,18 +84,20 @@ void Matrix::generate(){
 
     AddSeperators(7, 0, 8, true);
     AddSeperators(0, 7, 8, false);
-    
     AddSeperators(25, 0, 8, true);
     AddSeperators(25, 7, 8, false);
-
     AddSeperators(7, 25, 8, true);
     AddSeperators(0, 25, 8, false);
+
     AddAlignmentPattern(24, 24, 5);
-    //AddFinderPatterns(0, 0, 7);
    
-    
+
+    ReserveFormatInfo(8, 0, 9, true);
+    ReserveFormatInfo(0, 8, 9, false);
+    ReserveFormatInfo(25, 8, 8, false);
+    ReserveFormatInfo(8, 25, 8, true);
     AddTimingPattern(17);
-    matrix[25][8] = 1; 
+    matrix[25][8] = 6; 
     printTerminal();
 }
 
