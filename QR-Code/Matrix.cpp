@@ -63,6 +63,7 @@ void Matrix::AddTimingPattern(int length){
 }
 
 void Matrix::generate(){
+     
     AddFinderPatterns(0, 0, 7, false);
     AddFinderPatterns(33- 7,  0, 7, false);
     AddFinderPatterns(0,  33-7, 7, false);
@@ -83,9 +84,10 @@ void Matrix::generate(){
     AddSeperators(0, 25, 8, false);
     AddAlignmentPattern(24, 24, 5);
     //AddFinderPatterns(0, 0, 7);
+   
     
     AddTimingPattern(17);
-    
+    matrix[25][8] = 1; 
     printTerminal();
 }
 
