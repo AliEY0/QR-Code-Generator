@@ -170,6 +170,10 @@ int Matrix::draw() {
     return 0;
 }
 
+void Matrix::PlaceBits(int startRow, int startCol){
+    bool boven = true;
+}
+
 Matrix::Matrix(std::string msg)
 {
     matrix = std::vector<std::vector<int>>(33, std::vector<int>(33, 0));
