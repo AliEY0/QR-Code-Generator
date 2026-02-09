@@ -2,16 +2,17 @@
 #include <string>
 #include <iostream>
 #include <vector>
-
+#include <SDL2/SDL.h>
 class Matrix
 {
 private:
     std::string message;
     std::vector<std::vector<int>> matrix;
-    
+    void draw_grid(SDL_Renderer *renderer);
 public:
     Matrix(std::string msg);
-    void draw();
+    int draw();
+    
     void printTerminal();
     void AddFinderPatterns(int startRow, int startCol, int length, bool square);
     void AddSeperators(int startRow, int startCol, int length, bool horizontal);

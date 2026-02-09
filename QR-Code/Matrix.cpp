@@ -1,5 +1,5 @@
 #include "Matrix.hpp"
-#include <SDL2/SDL.h>
+
 
 void Matrix::printTerminal(){
     int som = 0;
@@ -9,7 +9,7 @@ void Matrix::printTerminal(){
             std::cout << matrix[i][j];
         std::cout << "\n";
     }
-    std::cout << som << "\n";
+    //std::cout << som << "\n";
 }
 
 void Matrix::AddFinderPatterns(int startRow, int startCol, int length, bool square){
@@ -52,13 +52,13 @@ void Matrix::AddTimingPattern(int length){
         if(i % 2 == 0)
             matrix[6][8 +i] = 2;
         else
-            matrix[6][8 +i] = 4;
+            matrix[6][8 +i] = 4; //4 == 0
     }
     for(int i = 0; i < length; i++){
         if(i % 2 == 0)
             matrix[8+i][6] = 2;
         else
-            matrix[8+i][6] = 4;
+            matrix[8+i][6] = 4; //4 == 0
     }
 }
 void Matrix::ReserveFormatInfo(int startRow, int startCol, int length, bool horizontal){
@@ -86,9 +86,7 @@ void Matrix::ReserveBlock(std::vector<std::pair<int, int>> vpii){
     
     //for(int i = 0; i < )
 }
-void Matrix::draw(){
 
-}
 void Matrix::generate(){
      
     AddFinderPatterns(0, 0, 7, false);
@@ -123,13 +121,54 @@ void Matrix::generate(){
     std::pair<int, int> bottomLeft {22 + 3, 0};
     std::pair<int, int> bottomRight {22 + 3, 0 + 6};
     */
-    ReserveBlock({{22, 0}, {22, 6}, {25, 0}, {22 + 3, 6}});
+    ReserveBlock({{22, 0}, {22, 6}, {25, 0}, {25, 6}});
     ReserveBlock({{0, 22}, {0, 25}, {6, 22}, {6, 25}});
     
     printTerminal();
     draw();
 }
+void Matrix::draw_grid(SDL_Renderer *renderer) {
+    SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
+    SDL_RenderClear(renderer);
+    SDL_SetRenderDrawColor(renderer, 0, 0, 0, 0);
+    for (int i = 0; i < 33; i++) {
+        for (int j = 0; j < 33; j++) {
+            if (matrix[i][j] == 1 || matrix[i][j] == 3 || matrix[i][j] == 4 || matrix[i][j] == 6) {
+                SDL_Rect cell = { j * 10, i * 10, 10, 10 };
+                SDL_RenderFillRect(renderer, &cell);
+            }
+        }
+    }
+    SDL_RenderPresent(renderer);
+}
 
+
+int Matrix::draw() {
+    if (SDL_Init(SDL_INIT_VIDEO) != 0) {
+        printf("SDL_Init Error: %s\n", SDL_GetError());
+        return 1;
+    }
+    SDL_Window *win = SDL_CreateWindow("Conrad: Game of Life",
+                                       SDL_WINDOWPOS_CENTERED,
+                                       SDL_WINDOWPOS_CENTERED,
+                                       330, 330, SDL_WINDOW_SHOWN);
+    
+    SDL_Renderer *ren = SDL_CreateRenderer(win, -1, SDL_RENDERER_ACCELERATED);
+ 
+    int running = 1;
+    SDL_Event e;
+
+    while (running) {
+        while (SDL_PollEvent(&e)) {
+            if (e.type == SDL_QUIT) running = 0;
+        }
+        draw_grid(ren);          
+    }
+    SDL_DestroyRenderer(ren);
+    SDL_DestroyWindow(win);
+    SDL_Quit();
+    return 0;
+}
 
 Matrix::Matrix(std::string msg)
 {
