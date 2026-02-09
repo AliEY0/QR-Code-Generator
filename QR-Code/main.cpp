@@ -205,9 +205,10 @@ std::string FixFinalString(std::string message){
 }
 int main() {
     std::string message = "https://www.qrcode.com/";
-    std::cout << FixFinalString(message) << "\n";
-
-    Matrix qr {message};
+    std::string str = FixFinalString(message);
+    std::cout << str << "\n";
+    std::cout << "\n";
+    Matrix qr {str};
     std::vector<std::vector<int>> mat(33, std::vector<int>(33, 0));
 
     return 0;

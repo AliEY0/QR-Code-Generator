@@ -18,7 +18,9 @@ public:
     void AddAlignmentPattern(int startRow, int startCol, int length);
     void AddTimingPattern(int length);
     void ReserveFormatInfo(int startRow, int startCol, int length, bool horizontal);
-
+    void PlaceBits(int startRow, int startCol);
+    void ReserveBlock(std::vector<std::pair<int, int>> vpii);
+    
     void generate();
 };
 

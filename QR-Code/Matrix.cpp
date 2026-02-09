@@ -70,6 +70,25 @@ void Matrix::ReserveFormatInfo(int startRow, int startCol, int length, bool hori
             matrix[startRow + i][startCol] = 5;
     }
 }
+void Matrix::ReserveBlock(std::vector<std::pair<int, int>> vpii){
+    //vpii[0] = topleft
+    //vpii[1] = topright
+    //vpii[2] = bottomleft
+    //vpii[3] = bottompright
+    int numRows = vpii[2].first - vpii[0].first;
+    int numCols = vpii[1].second - vpii[0].second;
+
+    for(int i = 0; i < numRows; i++){
+        for(int j = 0; j < numCols; j++){
+            matrix[vpii[0].first + i][vpii[0].second + j] = 7;
+        }
+    }
+    
+    //for(int i = 0; i < )
+}
+void Matrix::draw(){
+
+}
 void Matrix::generate(){
      
     AddFinderPatterns(0, 0, 7, false);
@@ -97,8 +116,18 @@ void Matrix::generate(){
     ReserveFormatInfo(25, 8, 8, false);
     ReserveFormatInfo(8, 25, 8, true);
     AddTimingPattern(17);
-    matrix[25][8] = 6; 
+    matrix[25][8] = 6;
+    /*
+    std::pair<int, int> topLeft {22, 0};
+    std::pair<int, int> topRight {22, 6};
+    std::pair<int, int> bottomLeft {22 + 3, 0};
+    std::pair<int, int> bottomRight {22 + 3, 0 + 6};
+    */
+    ReserveBlock({{22, 0}, {22, 6}, {25, 0}, {22 + 3, 6}});
+    ReserveBlock({{0, 22}, {0, 25}, {6, 22}, {6, 25}});
+    
     printTerminal();
+    draw();
 }
 
 
