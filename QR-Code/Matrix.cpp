@@ -70,25 +70,83 @@ void Matrix::ReserveFormatInfo(int startRow, int startCol, int length, bool hori
             matrix[startRow + i][startCol] = 5;
     }
 }
-void Matrix::ReserveBlock(std::vector<std::pair<int, int>> vpii){
+void Matrix::ReserveBlock(std::vector<std::pair<int, int>> vpii, int symbol){
     //vpii[0] = topleft
     //vpii[1] = topright
     //vpii[2] = bottomleft
     //vpii[3] = bottompright
-    int numRows = vpii[2].first - vpii[0].first;
+    int numRows = vpii[1].first - vpii[0].first;
     int numCols = vpii[1].second - vpii[0].second;
 
     for(int i = 0; i < numRows; i++){
         for(int j = 0; j < numCols; j++){
-            matrix[vpii[0].first + i][vpii[0].second + j] = 7;
+            matrix[vpii[0].first + i][vpii[0].second + j] = symbol;
         }
     }
     
     //for(int i = 0; i < )
 }
 
+void Matrix::PlaceBits(int startRow, int startCol){
+    bool boven = true;
+
+
+    if(boven){
+
+    }
+}
+void Matrix::draw_grid(SDL_Renderer *renderer) {
+    SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
+    SDL_RenderClear(renderer);
+    SDL_SetRenderDrawColor(renderer, 0, 0, 0, 0);
+    for (int i = 0; i < 33; i++) {
+        for (int j = 0; j < 33; j++) {
+            if (matrix[i][j] == 1 || matrix[i][j] == 3 || matrix[i][j] == 4 || matrix[i][j] == 6) {
+                SDL_Rect cell = { j * 10, i * 10, 10, 10 };
+                SDL_RenderFillRect(renderer, &cell);
+            }
+        }
+    }
+    SDL_RenderPresent(renderer);
+}
+
+
+int Matrix::draw() {
+    if (SDL_Init(SDL_INIT_VIDEO) != 0) {
+        printf("SDL_Init Error: %s\n", SDL_GetError());
+        return 1;
+    }
+    SDL_Window *win = SDL_CreateWindow("Ali's Conrad: Game of Life",
+                                       SDL_WINDOWPOS_CENTERED,
+                                       SDL_WINDOWPOS_CENTERED,
+                                       330, 330, SDL_WINDOW_SHOWN);
+    
+    SDL_Renderer *ren = SDL_CreateRenderer(win, -1, SDL_RENDERER_ACCELERATED);
+ 
+    int running = 1;
+    SDL_Event e;
+
+    while (running) {
+        while (SDL_PollEvent(&e)) {
+            if (e.type == SDL_QUIT) running = 0;
+        }
+        draw_grid(ren);          
+    }
+    SDL_DestroyRenderer(ren);
+    SDL_DestroyWindow(win);
+    SDL_Quit();
+    return 0;
+}
+
+
 void Matrix::generate(){
-     
+    ReserveBlock({{1, 1}, {6, 6}}, 7);
+    ReserveBlock({{1, 26}, {6, 32}}, 7);
+    ReserveBlock({{1, 1}, {6, 6}}, 7);
+    ReserveBlock({{26, 1}, {32, 6}}, 7);
+
+
+
     AddFinderPatterns(0, 0, 7, false);
     AddFinderPatterns(33- 7,  0, 7, false);
     AddFinderPatterns(0,  33-7, 7, false);
@@ -121,58 +179,14 @@ void Matrix::generate(){
     std::pair<int, int> bottomLeft {22 + 3, 0};
     std::pair<int, int> bottomRight {22 + 3, 0 + 6};
     */
-    ReserveBlock({{22, 0}, {22, 6}, {25, 0}, {25, 6}});
-    ReserveBlock({{0, 22}, {0, 25}, {6, 22}, {6, 25}});
+    ReserveBlock({{22, 0}, {25, 6}}, 7);
+    ReserveBlock({{0, 22},  {6, 25}}, 7);
     
     printTerminal();
+
     draw();
 }
-void Matrix::draw_grid(SDL_Renderer *renderer) {
-    SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
-    SDL_RenderClear(renderer);
-    SDL_SetRenderDrawColor(renderer, 0, 0, 0, 0);
-    for (int i = 0; i < 33; i++) {
-        for (int j = 0; j < 33; j++) {
-            if (matrix[i][j] == 1 || matrix[i][j] == 3 || matrix[i][j] == 4 || matrix[i][j] == 6) {
-                SDL_Rect cell = { j * 10, i * 10, 10, 10 };
-                SDL_RenderFillRect(renderer, &cell);
-            }
-        }
-    }
-    SDL_RenderPresent(renderer);
-}
 
-
-int Matrix::draw() {
-    if (SDL_Init(SDL_INIT_VIDEO) != 0) {
-        printf("SDL_Init Error: %s\n", SDL_GetError());
-        return 1;
-    }
-    SDL_Window *win = SDL_CreateWindow("Conrad: Game of Life",
-                                       SDL_WINDOWPOS_CENTERED,
-                                       SDL_WINDOWPOS_CENTERED,
-                                       330, 330, SDL_WINDOW_SHOWN);
-    
-    SDL_Renderer *ren = SDL_CreateRenderer(win, -1, SDL_RENDERER_ACCELERATED);
- 
-    int running = 1;
-    SDL_Event e;
-
-    while (running) {
-        while (SDL_PollEvent(&e)) {
-            if (e.type == SDL_QUIT) running = 0;
-        }
-        draw_grid(ren);          
-    }
-    SDL_DestroyRenderer(ren);
-    SDL_DestroyWindow(win);
-    SDL_Quit();
-    return 0;
-}
-
-void Matrix::PlaceBits(int startRow, int startCol){
-    bool boven = true;
-}
 
 Matrix::Matrix(std::string msg)
 {

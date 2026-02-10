@@ -20,8 +20,10 @@ public:
     void AddTimingPattern(int length);
     void ReserveFormatInfo(int startRow, int startCol, int length, bool horizontal);
     void PlaceBits(int startRow, int startCol);
-    void ReserveBlock(std::vector<std::pair<int, int>> vpii);
-    
+    void ReserveBlock(std::vector<std::pair<int, int>> vpii, int symbol);
+    bool isReserved(int r, int c);
+    void reserveZeros(int startRow, int startCol, bool horizontal);
+
     void generate();
 };
 
