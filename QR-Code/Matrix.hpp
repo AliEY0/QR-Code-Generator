@@ -23,8 +23,9 @@ public:
     void ReserveBlock(std::vector<std::pair<int, int>> vpii, int symbol);
     bool isReserved(int r, int c);
     void reserveZeros(int startRow, int startCol, bool horizontal);
-
+    void Mask1();
     void generate();
+    void PlaceFormatBits();
 };
 
 

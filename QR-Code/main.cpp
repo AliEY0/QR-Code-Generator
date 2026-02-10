@@ -205,10 +205,15 @@ std::string FixFinalString(std::string message){
 }
 int main() {
     std::string message = "https://www.involved-it.be/";
-    std::string str = FixFinalString(message);
-    std::cout << str << "\n";
-    std::cout << "\n";
-    Matrix qr {str};
+    if(message.size() <= 34){
+        std::string str = FixFinalString(message);
+        std::cout << str << "\n";
+        std::cout << "\n";
+        Matrix qr {str};
+    }else{
+        std::cout << "Input is te groot max 34 characters";
+    }
+    
 
 
     std::vector<std::vector<int>> mat(33, std::vector<int>(33, 0));
