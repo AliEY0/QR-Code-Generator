@@ -239,9 +239,9 @@ std::string generateRandomString(){
 }
 
 int main() {
-    //std::string message = "invlvd.be/h1p3N";
+    std::string message = "invlvd.be/h1p3N";
     //std::string message = "https://teams.microsoft.com/";
-    std::string message = "http://involved-it.be/";
+    //std::string message = "http://involved-it.be/";
     //std::string message = "invlvd.be/" + generateRandomString();
     //std::string message = "youtube.com/watch?v=dQw4w9WgXcQ";
     std::cout << message << " bericht\n";

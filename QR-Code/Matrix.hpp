@@ -18,7 +18,7 @@ private:
     void Mask6();
     void Mask7();
     void PlaceFormatBits(int pattern);
-
+    void Mask(int index);
     
 public:
     Matrix(std::string msg);
@@ -35,7 +35,7 @@ public:
     bool isReserved(int r, int c);
     void reserveZeros(int startRow, int startCol, bool horizontal);
     void PlaceAndMask(int pattern);
-    
+    int evaluatePenaltyScore(std::vector<std::vector<int>> mat);
     
     void generate();
 };

@@ -316,8 +316,8 @@ void Matrix::PlaceFormatBits(int n) {
    
   
 }
-void Matrix::PlaceAndMask(int pattern){
-    switch (pattern) {
+void Matrix::Mask(int index){
+    switch (index) {
         case 0:
             Mask0();
             break;
@@ -342,8 +342,125 @@ void Matrix::PlaceAndMask(int pattern){
         case 7:
             Mask7();
             break;
+        }
+
+}
+void Matrix::PlaceAndMask(int pattern){
+    int index = 0;
+    int ans = 1000000;
+    int pat = -1;
+    while(index < 8){
+        std::vector<std::vector<int>> ccMatrix = matrix;
+        Mask(index);
+        int score = evaluatePenaltyScore(matrix);
+        std::cout << "Mask Pattern: " << index << " = " << score << "\n";
+        if(score < ans){
+            ans = score;
+            pat = index;
+        }
+        matrix = ccMatrix;
+        index++;
     }
-    PlaceFormatBits(pattern);
+    std::cout << "Chosen Pattern: " << pat << "\n";
+    pat = 6;
+    pat = 4;
+    Mask(pat);
+    //1, 2
+    //Mask(1);
+
+    PlaceFormatBits(pat);
+}
+int Matrix::evaluatePenaltyScore(std::vector<std::vector<int>> mat){
+    
+    int n = 33;
+    int horizontal = 0;
+    int vertical = 0;
+
+    for(int i = 0; i < n; i++){
+        int curValHor = mat[i][0];
+        int curvalVer = mat[0][i];
+        int telHor = 0;
+        int telVer = 0;
+        
+        for(int j = 0; j < mat[i].size(); j++){
+            if(mat[j][i] == curvalVer){
+                telVer++;
+            }else{
+                curvalVer = mat[j][i];
+                telVer = 1;
+            }
+            if(telVer == 5){
+                vertical += 3;
+            }
+            if(telVer > 5)
+                vertical++;
+
+            if(mat[i][j] == curValHor){
+                telHor++;
+            }else{
+                curValHor = mat[i][j];
+                telHor = 1;
+            }
+            if(telHor == 5){
+                horizontal += 3;
+            }
+            if(telHor > 5)
+                horizontal++;
+        }
+    }
+
+    int tel = 0;
+    for(int i = 0; i < n - 2; i++){
+        for(int j = 0; j < n - 2; j++){
+            int som = mat[i][j] + mat[i + 1][j] + mat[i + 1][j + 1] + mat[i][j + 1]; 
+            if(som == 0 || som == 4)
+                tel++;
+        }
+    }
+    int eleven = 0;
+    std::vector<std::vector<int>> bad {{1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1}};
+    for(int i = 0; i < n; i++){
+        for(int j = 0; j < (n - 11); j++){
+            /*
+            int leftH = 0, rightH = 0; 
+            int leftV = 0, rightV = 0; 
+            */
+            std::vector<int> values {0, 0, 0, 0};
+            for(int k = 0; k < 11; k++){
+                if(mat[i][j + k] == bad[0][k])values[0]++;
+                if(mat[i][j + k] == bad[1][k])values[1]++;
+                if(mat[j + k][i] == bad[0][k])values[2]++;
+                if(mat[j + k][i] == bad[1][k])values[3]++;
+            }
+            for(int x : values)
+                if(x == 11) eleven++;
+        }
+    }
+   
+
+    int light = 0, dark = 0;
+    for(int i = 0; i < 33; i++){
+        for(int j = 0; j < 33; j++)
+            if(mat[i][j] % 2) dark++;
+            else light++;
+    }
+    double calc = (double)dark / ((double)light + (double)dark) * 100;
+    int divCalc = (int)calc / 5;
+    int pen = std::min(std::abs((divCalc * 5) - 50) / 5,    std::abs((divCalc + 1) * 5 - 50) / 5);
+
+
+
+    /*
+    std::cout << calc << "\n";
+    std::cout << pen << "\n";
+    
+    std::cout << "Eleven: " << eleven << "\n";
+    std::cout << "Light cells: " << light << "\n";
+    std::cout << "Dark cells: " << dark << "\n";
+    std::cout << "Number 2x2 squares: " << tel << "\n";
+    std::cout << "Current Score: " << (horizontal + vertical + (tel * 3) + (eleven * 40) + (pen * 10)) << "\n";
+    */
+    return (horizontal + vertical + (tel * 3) + (eleven * 40) + (pen * 10));
 }
 void Matrix::generate(){
     ReserveBlock({{1, 1}, {6, 6}}, 6);
@@ -392,11 +509,13 @@ void Matrix::generate(){
     PlaceAndMask(2); 
     
      
-    matrix[0][0] = 5;
-    printTerminal();
+    //matrix[0][0] = 5;
+    //printTerminal();
     int squareSize = 7;
     //ReserveBlock({{33/ 2 - squareSize, 33/ 2 - squareSize}, {33/ 2 + squareSize, 33/ 2 + squareSize}}, 0);
+    //evaluatePenaltyScore(matrix);
     draw();
+    
 }
 
 
