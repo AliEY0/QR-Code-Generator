@@ -1,6 +1,8 @@
 #include <iostream>
 #include <cmath>
 #include <vector>
+#include <random>
+#include <iostream>
 #include "LogTables.hpp"
 #include "Matrix.hpp"
 std::vector<int> generatorPolynomial_16 {1, 59, 13, 104, 189, 68, 209, 30, 8, 163, 65, 41, 229, 98, 50, 36, 59};
@@ -203,22 +205,62 @@ std::string FixFinalString(std::string message){
     str += "0000000";
     return str;
 }
+
+std::string generateRandomString(){
+    std::string rndStr = "";
+    int maxLength = 5;
+    std::vector<char> charSet;
+    int asciiA = (int)'A';
+    int asciia = (int)'a';
+    for(int i = 0; i < 26; i++){
+        charSet.push_back((char)(asciiA+i));
+        charSet.push_back((char)(asciia+i));
+    }
+    for(int i = 0; i < 10; i++)
+        charSet.push_back((char)(i + '0'));
+    
+    for(int i = 0; i < maxLength; i++){
+        std::random_device seed;
+        std::mt19937 gen{seed()}; // seed the generator
+        std::uniform_int_distribution<> dist{0, charSet.size() - 1}; // set min and max
+        int guess = dist(gen); // generate number
+        rndStr+= charSet[guess];
+    }
+
+    /*
+    for(char c : charSet){
+        std::cout << c << ", "; 
+    }
+    std::cout << "\n";
+    std::cout << "Grootte set: " << charSet.size() << "\n";
+    std::cout << "Gegenereerde string: " << ("invlvd.be/" + rndStr )<< "\n";
+    */
+    return rndStr;
+}
+
 int main() {
-    std::string message = "https://www.involved-it.be/";
+    //std::string message = "invlvd.be/h1p3N";
+    //std::string message = "https://teams.microsoft.com/";
+    std::string message = "http://involved-it.be/";
+    //std::string message = "invlvd.be/" + generateRandomString();
+    //std::string message = "youtube.com/watch?v=dQw4w9WgXcQ";
+    std::cout << message << " bericht\n";
     if(message.size() <= 34){
         std::string str = FixFinalString(message);
         std::cout << str << "\n";
         std::cout << "\n";
         Matrix qr {str};
     }else{
-        std::cout << "Input is te groot max 34 characters";
+        std::cout << message.size() << "\n";
+        std::cout << "Input is te groot (max 34 characters)";
     }
-    
-
-
+    /*
+    for(int i = 0; i < 100; i++){
+        std::cout << generateRandomString() << "\n";
+    }
     std::vector<std::vector<int>> mat(33, std::vector<int>(33, 0));
 
-    /*
+    
     std::string cmp = "01000001111101111100011101010010101101100111011101100110111100001000011101110111010101101110110001000111011100100100001000010001010001111110011011010110111011000000011110010110100101110001000100110011111001110100001011101100101000100110011011100110000100011111001011110110001001101110110011110111000110001000111110101001100111011010110001111111110010100000100100001011010010110100010000001110000000010101100001010011010011011010101010000000011110010101000011001000000101001111111111011011001010011100110001001110010101010010010001111001011011010010010001110100011000010100011100011010101110000011000110011111001111011111111100110100110111001011110011110000111110000101100010101000100011011101010100010100100000011110101010010000110010101001001101101111001000000001111111101111100110000100110111111111";
     cmp += "0000000";
 

@@ -23,7 +23,7 @@ void Matrix::AddFinderPatterns(int startRow, int startCol, int length, bool squa
         matrix[startRow+(length - 1)][startCol + i] = 5;
     
     if(square)
-        matrix[(startRow + length / 2)][(startCol + length / 2)] = 1;
+        matrix[(startRow + length / 2)][(startCol + length / 2)] = 5;
 }
 void Matrix::AddSeperators(int startRow, int startCol, int length, bool horizontal){
     if(horizontal){
@@ -147,11 +147,11 @@ void Matrix::PlaceBits(int startRow, int startCol){
 }
 
 
-void Matrix::Mask1() {
+void Matrix::Mask0() {
     for (int r = 0; r < 33; r++) {
         for (int c = 0; c < 33; c++) {
             if (matrix[r][c] == 0 || matrix[r][c] == 1) {
-                if (r % 2 == 0) {           
+                if ((r + c) % 2 == 0) {           
                     matrix[r][c] ^= 1;      
                 }
             }
@@ -159,6 +159,84 @@ void Matrix::Mask1() {
     }
 }
 
+void Matrix::Mask1() {
+    for (int r = 0; r < 33; r++) {
+        for (int c = 0; c < 33; c++) {
+            if (matrix[r][c] == 0 || matrix[r][c] == 1) {
+                if (r  % 2== 0) {           
+                    matrix[r][c] ^= 1;      
+                }
+            }
+        }
+    }
+}
+
+void Matrix::Mask2() {
+    for (int r = 0; r < 33; r++) {
+        for (int c = 0; c < 33; c++) {
+            if (matrix[r][c] == 0 || matrix[r][c] == 1) {
+                if (c  %  3== 0) {           
+                    matrix[r][c] ^= 1;      
+                }
+            }
+        }
+    }
+}
+void Matrix::Mask3() {
+    for (int r = 0; r < 33; r++) {
+        for (int c = 0; c < 33; c++) {
+            if (matrix[r][c] == 0 || matrix[r][c] == 1) {
+                if ((c + r)  % 3== 0) {           
+                    matrix[r][c] ^= 1;      
+                }
+            }
+        }
+    }
+}
+void Matrix::Mask4() {
+    for (int r = 0; r < 33; r++) {
+        for (int c = 0; c < 33; c++) {
+            if (matrix[r][c] == 0 || matrix[r][c] == 1) {
+                if (((r / 2) + (c / 3)) % 2 == 0) {           
+                    matrix[r][c] ^= 1;      
+                }
+            }
+        }
+    }
+}
+void Matrix::Mask5() {
+    for (int r = 0; r < 33; r++) {
+        for (int c = 0; c < 33; c++) {
+            if (matrix[r][c] == 0 || matrix[r][c] == 1) {
+                if ((((r * c ) % 2) + ((r * c) % 3)) == 0){          
+                    matrix[r][c] ^= 1;      
+                }
+            }
+        }
+    }
+}
+void Matrix::Mask6() {
+    for (int r = 0; r < 33; r++) {
+        for (int c = 0; c < 33; c++) {
+            if (matrix[r][c] == 0 || matrix[r][c] == 1) {
+                if((((r * c ) % 2) + ((r * c) % 3)) % 2 == 0){         
+                    matrix[r][c] ^= 1;      
+                }
+            }
+        }
+    }
+}
+void Matrix::Mask7() {
+    for (int r = 0; r < 33; r++) {
+        for (int c = 0; c < 33; c++) {
+            if (matrix[r][c] == 0 || matrix[r][c] == 1)  {
+                if((((r + c ) % 2) + ((r * c) % 3)) % 2 == 0) {           
+                    matrix[r][c] ^= 1;      
+                }
+            }
+        }
+    }
+}
 
 void Matrix::draw_grid(SDL_Renderer *renderer) {
     SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
@@ -202,18 +280,71 @@ int Matrix::draw() {
     SDL_Quit();
     return 0;
 }
-
-void Matrix::PlaceFormatBits() {
-    std::string format = "001001110111110"; 
-    std::vector<std::pair<int,int>> pos1 = {{8, 0},{8, 1},{8, 2},{8, 3},{8, 4},{8, 5}, {8, 7},{8, 8},{7, 8},{5, 8},{4, 8},{3, 8},{2, 8},{1, 8},{0, 8}};
-    std::vector<std::pair<int,int>> pos2 = {{32, 8}, {31, 8}, {30, 8}, {29, 8}, {28, 8}, {27, 8}, {26, 8}, {8, 32}, {8, 31}, {8, 30}, {8, 29}, {8, 28}, {8, 27}, {8, 26}};
-
-    for (int i = 0; i < 15; i++) {
-        matrix[pos1[i].first][pos1[i].second] = format[i] - '0';
-        matrix[pos2[i].first][pos2[i].second] = format[i] - '0';
+std::string formatBits[8] = {
+    //https://www.thonky.com/qr-code-tutorial/format-version-tables ltr mss lezen
+    "001011010001001", 
+    "001001110111110", 
+    "001110011100111", 
+    "001100111010000", 
+    "000011101100010", 
+    "000001001010101", 
+    "000110100001100", 
+    "000100000111011"  
+};
+void Matrix::PlaceFormatBits(int n) {
+    std::string format = formatBits[n];
+    
+    for(int i = 0; i < 8; i++){
+        if(i < 7) matrix[32 - i][8] = (format[i] - '0');
+        matrix[8][25 + i] = (format[7 + i] - '0');
     }
-}
 
+    int index = 0;
+    for(int i = 0; index < 8; i++){
+        if(matrix[8][i] == 4){
+            matrix[8][0 + i] = (format[index] - '0');
+            index++;
+        }    
+    }
+   
+    matrix[8][8] = (format[7] - '0');
+    matrix[7][8] = (format[8] - '0');
+    for(int i = 0; i < 6; i++){
+        matrix[5 - i][8] = (format[9 + i] - '0');
+    }
+   
+   
+  
+}
+void Matrix::PlaceAndMask(int pattern){
+    switch (pattern) {
+        case 0:
+            Mask0();
+            break;
+        case 1:
+            Mask1();
+            break;
+        case 2:
+            Mask2();
+            break;
+        case 3:
+            Mask3();
+            break;
+        case 4:
+            Mask4();
+            break;
+        case 5:
+            Mask5();
+            break;
+        case 6:
+            Mask6();
+            break;
+        case 7:
+            Mask7();
+            break;
+    }
+    PlaceFormatBits(pattern);
+}
 void Matrix::generate(){
     ReserveBlock({{1, 1}, {6, 6}}, 6);
     ReserveBlock({{1, 26}, {6, 32}}, 6);
@@ -257,11 +388,14 @@ void Matrix::generate(){
     //ReserveBlock({{22, 0}, {25, 6}}, 6);
     //ReserveBlock({{0, 22},  {6, 25}}, 6);
     PlaceBits(32,32);
-    Mask1();
-    PlaceFormatBits();   
-
+    //Mask0();
+    PlaceAndMask(2); 
+    
+     
+    matrix[0][0] = 5;
     printTerminal();
-
+    int squareSize = 7;
+    //ReserveBlock({{33/ 2 - squareSize, 33/ 2 - squareSize}, {33/ 2 + squareSize, 33/ 2 + squareSize}}, 0);
     draw();
 }
 
