@@ -317,6 +317,64 @@ void Matrix::PlaceFormatBits(int n) {
   
 }
 void Matrix::Mask(int index){
+    //index = 5;
+    for(int r = 0; r < 33; r++){
+        for (int c = 0; c < 33; c++){
+            if(matrix[r][c] == 0 || matrix[r][c] == 1){
+                switch (index){
+                    case 0:
+                        if ((r + c) % 2 == 0) {           
+                            matrix[r][c] ^= 1;      
+                        }
+                        //Mask0();
+                        break;
+                    case 1:
+                        //Mask1();
+                        if (r  % 2== 0) {           
+                            matrix[r][c] ^= 1;      
+                        }
+                        break;
+                    case 2:
+                        //Mask2();
+                        if (c  %  3== 0) {           
+                            matrix[r][c] ^= 1;      
+                        }
+                        break;
+                    case 3:
+                        //Mask3();
+                        if ((c + r)  % 3== 0) {           
+                            matrix[r][c] ^= 1;      
+                        }
+                        break;
+                    case 4:
+                        //Mask4();
+                        if (((r / 2) + (c / 3)) % 2 == 0) {           
+                            matrix[r][c] ^= 1;      
+                        }
+                        break;
+                    case 5:
+                        //Mask5();
+                        if ((((r * c ) % 2) + ((r * c) % 3)) == 0){          
+                            matrix[r][c] ^= 1;      
+                        }
+                        break;
+                    case 6:
+                        //Mask6();
+                        if((((r * c ) % 2) + ((r * c) % 3)) % 2 == 0){         
+                            matrix[r][c] ^= 1;      
+                        }
+                        break;
+                    case 7:
+                        //Mask7();
+                        if((((r + c ) % 2) + ((r * c) % 3)) % 2 == 0) {           
+                            matrix[r][c] ^= 1;      
+                        }
+                        break;
+                }
+            }
+        }
+    }
+    /*
     switch (index) {
         case 0:
             Mask0();
@@ -343,6 +401,7 @@ void Matrix::Mask(int index){
             Mask7();
             break;
         }
+            */
 
 }
 void Matrix::PlaceAndMask(int pattern){
@@ -450,16 +509,16 @@ int Matrix::evaluatePenaltyScore(std::vector<std::vector<int>> mat){
 
 
 
-    /*
+    
     std::cout << calc << "\n";
     std::cout << pen << "\n";
     
     std::cout << "Eleven: " << eleven << "\n";
     std::cout << "Light cells: " << light << "\n";
     std::cout << "Dark cells: " << dark << "\n";
-    std::cout << "Number 2x2 squares: " << tel << "\n";
+    std::cout << "Number 2x2 squares: " << tel << " " << tel * 3 <<  "\n";
     std::cout << "Current Score: " << (horizontal + vertical + (tel * 3) + (eleven * 40) + (pen * 10)) << "\n";
-    */
+    
     return (horizontal + vertical + (tel * 3) + (eleven * 40) + (pen * 10));
 }
 void Matrix::generate(){

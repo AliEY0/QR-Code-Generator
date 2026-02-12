@@ -86,15 +86,15 @@ std::vector<std::vector<std::string>> DividedIntoBlocks(std::string encodedmessa
     }
 
 
-    /*
+    
     for(int i = 0; i < 4; i++){
         std::cout << vs[i].size() << "\n";
         for(int j = 0; j < vs[i].size(); j++){
-            std::cout << vs[i][j] << ":"<<(convertBin8StringToInt(vs[i][j])) << " ";
+            std::cout /*<< vs[i][j] << ":"<< std::hex */<< (convertBin8StringToInt(vs[i][j])) << ", ";
         }
         std::cout << "\n";
     }
-    */
+    
     return vs;
 }
 
@@ -125,13 +125,24 @@ std::vector<int> multiplyBlock(std::vector<std::string> vs){
             for (int j = 0; j < ccgeneratorPolynomial_16.size(); j++) {
                 messagePolynomial[j] = (messagePolynomial[j] ^ tempGenerator[j]);
             }
-            messagePolynomial.erase(messagePolynomial.begin());
+            
+            while(messagePolynomial[0] == 0){
+                messagePolynomial.erase(messagePolynomial.begin());
+            }
+            std::cout << "Round " << round << ": ";
+            for(int x : messagePolynomial){
+                std::cout << x  << ", ";
+            }
+            std::cout << "\n";
+            if(messagePolynomial.size() == 16)
+                return messagePolynomial;
+            
         }
         std::vector<int> ans;
         for(int i = 0; i < messagePolynomial.size(); i++){
             ans.push_back(messagePolynomial[i]);
         }   
-        return ans;
+        return messagePolynomial;
 }
 
 
@@ -139,7 +150,7 @@ std::vector<std::vector<int>> GetECPoly(std::vector<std::vector<std::string>> vs
     /*
     for(int i = 0; i < vs.size(); i++){
         for(int j = 0; j < vs[i].size(); j++){
-            std::cout << convertBin8StringToInt(vs[i][j]) << ", ";
+            std::cout << (int)convertBin8StringToInt(vs[i][j]) << ", ";
         }
         std::cout << "\n";
     }
@@ -154,9 +165,9 @@ std::vector<std::vector<int>> GetECPoly(std::vector<std::vector<std::string>> vs
     
     //std::cout << "------------------\n";
     /*
-    for(int i = 0; i < vvi.size(); i++){
-        for(int j = 0; j < vvi[i].size(); j++){
-            std::cout << vvi[i][j] << ", ";
+    for(int i = 0; i < vvi[0].size(); i++){
+        for(int j = 0; j < vvi.size(); j++){
+            std::cout << vvi[j][i] << ", ";
         }
         std::cout << "\n";
     }
@@ -245,31 +256,34 @@ int main() {
     //std::string message = "invlvd.be/" + generateRandomString();
     //std::string message = "youtube.com/watch?v=dQw4w9WgXcQ";
     std::cout << message << " bericht\n";
-    if(message.size() <= 34){
         std::string str = FixFinalString(message);
-        std::cout << str << "\n";
+    if(message.size() <= 34){
+        //std::string str = FixFinalString(message);
         std::cout << "\n";
-        Matrix qr {str};
+        //Matrix qr {str};
     }else{
         std::cout << message.size() << "\n";
         std::cout << "Input is te groot (max 34 characters)";
     }
-    /*
-    for(int i = 0; i < 100; i++){
-        std::cout << generateRandomString() << "\n";
-    }
-    std::vector<std::vector<int>> mat(33, std::vector<int>(33, 0));
+    //std::cout << str << "  str\n";
+   
 
     
-    std::string cmp = "01000001111101111100011101010010101101100111011101100110111100001000011101110111010101101110110001000111011100100100001000010001010001111110011011010110111011000000011110010110100101110001000100110011111001110100001011101100101000100110011011100110000100011111001011110110001001101110110011110111000110001000111110101001100111011010110001111111110010100000100100001011010010110100010000001110000000010101100001010011010011011010101010000000011110010101000011001000000101001111111111011011001010011100110001001110010101010010010001111001011011010010010001110100011000010100011100011010101110000011000110011111001111011111111100110100110111001011110011110000111110000101100010101000100011011101010100010100100000011110101010010000110010101001001101101111001000000001111111101111100110000100110111111111";
+    std::string cmp = "01000000001001100001000111101100111101100101001011101100000100011001011011110110000100011110110011100111100000111110110000010001011001100001011100010001111011001100011100000011111011000001000101100110001101000001000111101100010000101110000011101100000100011110011011101100000100011110110001001101110000011100011001110100001000111111011000010100011000001001100101001111110100101000001100001001010100111011100100010101101100100010100110011010001110100010110101000101001000101000011011110010100000111001010001000000000001010010010110000111011011101100011100010110110110100100001110001010110100011011010111011100010010010010100110101010111011011111101001101110010100100011010001111111010111000000111010110010111001110111000010101110101010010001000111001011110100011101111101000101101010111110010101111110";
     cmp += "0000000";
-
+    /*
+    for(int i = 0; i < cmp.size(); i++){
+        if(cmp[i] != str[i]){
+            std::cout << "index: " << i << "\n";
+        }
+    }
+        */
     if(cmp == str){
         std::cout << "hetzelfde\n";
     }else{
         std::cout << "niet hetzelfded\n";
     }
-    */
+    
     
     return 0;
 }
