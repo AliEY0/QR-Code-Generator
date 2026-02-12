@@ -3,20 +3,16 @@
 #include <iostream>
 #include <vector>
 #include <SDL2/SDL.h>
+#include <SDL2/SDL_image.h>
+#include <SDL2/SDL_rect.h>
+
+
 class Matrix
 {
 private:
     std::string message;
     std::vector<std::vector<int>> matrix;
     void draw_grid(SDL_Renderer *renderer);
-    void Mask0();
-    void Mask1();
-    void Mask2();
-    void Mask3();
-    void Mask4();
-    void Mask5();
-    void Mask6();
-    void Mask7();
     void PlaceFormatBits(int pattern);
     void Mask(int index);
     

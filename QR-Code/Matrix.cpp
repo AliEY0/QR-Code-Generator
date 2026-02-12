@@ -125,7 +125,7 @@ void Matrix::PlaceBits(int startRow, int startCol){
         boven = !boven;
         startCol -= 2;
         test++;
-        std::cout << index << "\n";
+        //std::cout << index << "\n";
     }
     
     //startCol-=2;
@@ -146,97 +146,22 @@ void Matrix::PlaceBits(int startRow, int startCol){
     }*/
 }
 
+// Source - https://stackoverflow.com/a/52896870
+// Posted by keltar
+// Retrieved 2026-02-12, License - CC BY-SA 4.0
 
-void Matrix::Mask0() {
-    for (int r = 0; r < 33; r++) {
-        for (int c = 0; c < 33; c++) {
-            if (matrix[r][c] == 0 || matrix[r][c] == 1) {
-                if ((r + c) % 2 == 0) {           
-                    matrix[r][c] ^= 1;      
-                }
-            }
-        }
+SDL_Texture *IMG_LoadTexture(SDL_Renderer *renderer, const char *file)
+{
+    SDL_Texture *texture = NULL;
+    SDL_Surface *surface = IMG_Load(file);
+    if (surface) {
+        texture = SDL_CreateTextureFromSurface(renderer, surface);
+        SDL_FreeSurface(surface);
     }
-}
-
-void Matrix::Mask1() {
-    for (int r = 0; r < 33; r++) {
-        for (int c = 0; c < 33; c++) {
-            if (matrix[r][c] == 0 || matrix[r][c] == 1) {
-                if (r  % 2== 0) {           
-                    matrix[r][c] ^= 1;      
-                }
-            }
-        }
-    }
+    return texture;
 }
 
-void Matrix::Mask2() {
-    for (int r = 0; r < 33; r++) {
-        for (int c = 0; c < 33; c++) {
-            if (matrix[r][c] == 0 || matrix[r][c] == 1) {
-                if (c  %  3== 0) {           
-                    matrix[r][c] ^= 1;      
-                }
-            }
-        }
-    }
-}
-void Matrix::Mask3() {
-    for (int r = 0; r < 33; r++) {
-        for (int c = 0; c < 33; c++) {
-            if (matrix[r][c] == 0 || matrix[r][c] == 1) {
-                if ((c + r)  % 3== 0) {           
-                    matrix[r][c] ^= 1;      
-                }
-            }
-        }
-    }
-}
-void Matrix::Mask4() {
-    for (int r = 0; r < 33; r++) {
-        for (int c = 0; c < 33; c++) {
-            if (matrix[r][c] == 0 || matrix[r][c] == 1) {
-                if (((r / 2) + (c / 3)) % 2 == 0) {           
-                    matrix[r][c] ^= 1;      
-                }
-            }
-        }
-    }
-}
-void Matrix::Mask5() {
-    for (int r = 0; r < 33; r++) {
-        for (int c = 0; c < 33; c++) {
-            if (matrix[r][c] == 0 || matrix[r][c] == 1) {
-                if ((((r * c ) % 2) + ((r * c) % 3)) == 0){          
-                    matrix[r][c] ^= 1;      
-                }
-            }
-        }
-    }
-}
-void Matrix::Mask6() {
-    for (int r = 0; r < 33; r++) {
-        for (int c = 0; c < 33; c++) {
-            if (matrix[r][c] == 0 || matrix[r][c] == 1) {
-                if((((r * c ) % 2) + ((r * c) % 3)) % 2 == 0){         
-                    matrix[r][c] ^= 1;      
-                }
-            }
-        }
-    }
-}
-void Matrix::Mask7() {
-    for (int r = 0; r < 33; r++) {
-        for (int c = 0; c < 33; c++) {
-            if (matrix[r][c] == 0 || matrix[r][c] == 1)  {
-                if((((r + c ) % 2) + ((r * c) % 3)) % 2 == 0) {           
-                    matrix[r][c] ^= 1;      
-                }
-            }
-        }
-    }
-}
+
 
 void Matrix::draw_grid(SDL_Renderer *renderer) {
     SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
@@ -244,12 +169,20 @@ void Matrix::draw_grid(SDL_Renderer *renderer) {
     SDL_SetRenderDrawColor(renderer, 0, 0, 0, 0);
     for (int i = 0; i < 33; i++) {
         for (int j = 0; j < 33; j++) {
-            if (matrix[i][j] % 2 == 1) {
-                SDL_Rect cell = { j * 10, i * 10, 10, 10 };
+            SDL_Rect cell = { j * 10, i * 10, 10, 10 };
+            if(matrix[i][j] == 5){
+                SDL_SetRenderDrawColor(renderer, 255, 165, 0, 0); 
+                SDL_RenderFillRect(renderer, &cell);
+            }
+            else if (matrix[i][j] % 2 == 1) {
+                SDL_SetRenderDrawColor(renderer, 0, 0, 0, 0);
                 SDL_RenderFillRect(renderer, &cell);
             }
         }
     }
+    SDL_Rect image_rect = {((33 / 2) - 5) *10 , ((33 / 2) - 5 ) *10, 100, 100};
+    SDL_RenderCopy(renderer, IMG_LoadTexture(renderer, "Usopp.webp"), nullptr, &image_rect);
+
     SDL_RenderPresent(renderer);
 }
 
@@ -259,7 +192,7 @@ int Matrix::draw() {
         printf("SDL_Init Error: %s\n", SDL_GetError());
         return 1;
     }
-    SDL_Window *win = SDL_CreateWindow("Ali's",    
+    SDL_Window *win = SDL_CreateWindow("Ali's QR Code Generator",    
                                        SDL_WINDOWPOS_CENTERED,
                                        SDL_WINDOWPOS_CENTERED,
                                        330, 330, SDL_WINDOW_SHOWN);
@@ -509,7 +442,7 @@ int Matrix::evaluatePenaltyScore(std::vector<std::vector<int>> mat){
 
 
 
-    
+    /*
     std::cout << calc << "\n";
     std::cout << pen << "\n";
     
@@ -518,7 +451,7 @@ int Matrix::evaluatePenaltyScore(std::vector<std::vector<int>> mat){
     std::cout << "Dark cells: " << dark << "\n";
     std::cout << "Number 2x2 squares: " << tel << " " << tel * 3 <<  "\n";
     std::cout << "Current Score: " << (horizontal + vertical + (tel * 3) + (eleven * 40) + (pen * 10)) << "\n";
-    
+    */
     return (horizontal + vertical + (tel * 3) + (eleven * 40) + (pen * 10));
 }
 void Matrix::generate(){
@@ -565,13 +498,14 @@ void Matrix::generate(){
     //ReserveBlock({{0, 22},  {6, 25}}, 6);
     PlaceBits(32,32);
     //Mask0();
-    PlaceAndMask(2); 
+   
     
      
     //matrix[0][0] = 5;
     //printTerminal();
-    int squareSize = 7;
-    //ReserveBlock({{33/ 2 - squareSize, 33/ 2 - squareSize}, {33/ 2 + squareSize, 33/ 2 + squareSize}}, 0);
+    int squareSize = 6;
+    ReserveBlock({{33/ 2 - squareSize, 33/ 2 - squareSize}, {33/ 2 + squareSize, 33/ 2 + squareSize}}, 2);
+    PlaceAndMask(2); 
     //evaluatePenaltyScore(matrix);
     draw();
     

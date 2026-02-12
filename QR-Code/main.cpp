@@ -86,15 +86,15 @@ std::vector<std::vector<std::string>> DividedIntoBlocks(std::string encodedmessa
     }
 
 
-    
+    /*
     for(int i = 0; i < 4; i++){
         std::cout << vs[i].size() << "\n";
         for(int j = 0; j < vs[i].size(); j++){
-            std::cout /*<< vs[i][j] << ":"<< std::hex */<< (convertBin8StringToInt(vs[i][j])) << ", ";
+            std::cout << vs[i][j] << ":"<< std::hex << (convertBin8StringToInt(vs[i][j])) << ", ";
         }
         std::cout << "\n";
     }
-    
+    */
     return vs;
 }
 
@@ -129,11 +129,13 @@ std::vector<int> multiplyBlock(std::vector<std::string> vs){
             while(messagePolynomial[0] == 0){
                 messagePolynomial.erase(messagePolynomial.begin());
             }
+            /*
             std::cout << "Round " << round << ": ";
             for(int x : messagePolynomial){
                 std::cout << x  << ", ";
             }
             std::cout << "\n";
+            */
             if(messagePolynomial.size() == 16)
                 return messagePolynomial;
             
@@ -250,17 +252,32 @@ std::string generateRandomString(){
 }
 
 int main() {
-    std::string message = "invlvd.be/h1p3N";
+    //std::string message = "invlvd.be/apNUx";
     //std::string message = "https://teams.microsoft.com/";
     //std::string message = "http://involved-it.be/";
-    //std::string message = "invlvd.be/" + generateRandomString();
+    std::string message = "invlvd.be/" + generateRandomString();
     //std::string message = "youtube.com/watch?v=dQw4w9WgXcQ";
     std::cout << message << " bericht\n";
-        std::string str = FixFinalString(message);
+    std::string str = FixFinalString(message);
     if(message.size() <= 34){
-        //std::string str = FixFinalString(message);
-        std::cout << "\n";
-        //Matrix qr {str};
+        /*std::cout << "\n";
+        std::string cmp = "01000000001001100001000111101100111101100101001011101100000100011001011011110110000100011110110011100111000101111110110000010001011001100000010000010001111011001100011111100101111011000001000101100110010101110001000111101100010000101000000011101100000100011110011011101100000100011110110001001101010101011100011001110100001000111110011000010100011000001001100111110101110100101000001100001001001100001011100100010101101100101010100010011010001110100010110100011011001000101000011011110010100110111001010001000000000001010100011110000111011011101100011111011111110110100100001110001010001110101011010111011100010010011010000110101010111011011111101001011100010100100011010001111111110111000000111010110010111001110110111110101110101010010001000101111101110100011101111101000101100000001110010101111110";
+        cmp += "0000000";
+        if(cmp == str){
+            std::cout << "hetzelfde\n";
+        }else{
+            std::cout << "niet hetzelfded\n";
+        }
+        
+        for(int i = 0; i < cmp.size(); i++){
+            if(cmp[i] != str[i]){
+                std::cout << "index: " << i << "\n";
+            }
+        }
+            */
+        
+    
+        Matrix qr {str};
     }else{
         std::cout << message.size() << "\n";
         std::cout << "Input is te groot (max 34 characters)";
@@ -268,21 +285,9 @@ int main() {
     //std::cout << str << "  str\n";
    
 
+   
+   
     
-    std::string cmp = "01000000001001100001000111101100111101100101001011101100000100011001011011110110000100011110110011100111100000111110110000010001011001100001011100010001111011001100011100000011111011000001000101100110001101000001000111101100010000101110000011101100000100011110011011101100000100011110110001001101110000011100011001110100001000111111011000010100011000001001100101001111110100101000001100001001010100111011100100010101101100100010100110011010001110100010110101000101001000101000011011110010100000111001010001000000000001010010010110000111011011101100011100010110110110100100001110001010110100011011010111011100010010010010100110101010111011011111101001101110010100100011010001111111010111000000111010110010111001110111000010101110101010010001000111001011110100011101111101000101101010111110010101111110";
-    cmp += "0000000";
-    /*
-    for(int i = 0; i < cmp.size(); i++){
-        if(cmp[i] != str[i]){
-            std::cout << "index: " << i << "\n";
-        }
-    }
-        */
-    if(cmp == str){
-        std::cout << "hetzelfde\n";
-    }else{
-        std::cout << "niet hetzelfded\n";
-    }
     
     
     return 0;
