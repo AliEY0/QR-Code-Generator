@@ -3,15 +3,6 @@
 #include <utility>
 #include <algorithm>
 
-
-void LogTables::printTable(std::vector<int> table, int type){
-    for(int i = 0; i < table.size(); i++){
-        if(type)
-            std::cout << 2<<"^" <<i << " = " << table[i]  << "\n";
-        else
-            std::cout << "Integer: " <<i << " = " << table[i]  << "\n";
-    }
-}
 void LogTables::generateLog(){
     int n = 1;
     for(int i = 0; i < 256; i++){

@@ -169,7 +169,7 @@ void Matrix::draw_grid(SDL_Renderer *renderer) {
     SDL_SetRenderDrawColor(renderer, 0, 0, 0, 0);
     for (int i = 0; i < 33; i++) {
         for (int j = 0; j < 33; j++) {
-            SDL_Rect cell = { j * 10, i * 10, 10, 10 };
+            SDL_Rect cell = { j * CELLSIZE, i * CELLSIZE, CELLSIZE, CELLSIZE };
             if(matrix[i][j] == 5){
                 SDL_SetRenderDrawColor(renderer, 255, 165, 0, 0); 
                 SDL_RenderFillRect(renderer, &cell);
@@ -180,7 +180,8 @@ void Matrix::draw_grid(SDL_Renderer *renderer) {
             }
         }
     }
-    SDL_Rect image_rect = {((33 / 2) - 5) *10 , ((33 / 2) - 5 ) *10, 100, 100};
+    //int calcWidth = (int)(((double)5 / (double)(33 * CELLSIZE)) * 100) * 7;
+    SDL_Rect image_rect = {((33 / 2) - (SQUARESIZE - 1)) * CELLSIZE , ((33 / 2) - (SQUARESIZE - 1)) * CELLSIZE, (((SQUARESIZE - 1)) * CELLSIZE * 2) , (((SQUARESIZE - 1)) * CELLSIZE * 2)  };
     SDL_RenderCopy(renderer, IMG_LoadTexture(renderer, "Usopp.webp"), nullptr, &image_rect);
 
     SDL_RenderPresent(renderer);
@@ -195,7 +196,7 @@ int Matrix::draw() {
     SDL_Window *win = SDL_CreateWindow("Ali's QR Code Generator",    
                                        SDL_WINDOWPOS_CENTERED,
                                        SDL_WINDOWPOS_CENTERED,
-                                       330, 330, SDL_WINDOW_SHOWN);
+                                       CELLSIZE * 33, CELLSIZE * 33, SDL_WINDOW_SHOWN);
     
     SDL_Renderer *ren = SDL_CreateRenderer(win, -1, SDL_RENDERER_ACCELERATED);
  
@@ -307,37 +308,8 @@ void Matrix::Mask(int index){
             }
         }
     }
-    /*
-    switch (index) {
-        case 0:
-            Mask0();
-            break;
-        case 1:
-            Mask1();
-            break;
-        case 2:
-            Mask2();
-            break;
-        case 3:
-            Mask3();
-            break;
-        case 4:
-            Mask4();
-            break;
-        case 5:
-            Mask5();
-            break;
-        case 6:
-            Mask6();
-            break;
-        case 7:
-            Mask7();
-            break;
-        }
-            */
-
 }
-void Matrix::PlaceAndMask(int pattern){
+void Matrix::PlaceAndMask(){
     int index = 0;
     int ans = 1000000;
     int pat = -1;
@@ -488,24 +460,13 @@ void Matrix::generate(){
     ReserveFormatInfo(8, 25, 8, true);
     AddTimingPattern(17);
     matrix[25][8] = 1;
-    /*
-    std::pair<int, int> topLeft {22, 0};
-    std::pair<int, int> topRight {22, 6};
-    std::pair<int, int> bottomLeft {22 + 3, 0};
-    std::pair<int, int> bottomRight {22 + 3, 0 + 6};
-    */
-    //ReserveBlock({{22, 0}, {25, 6}}, 6);
-    //ReserveBlock({{0, 22},  {6, 25}}, 6);
     PlaceBits(32,32);
-    //Mask0();
    
     
      
-    //matrix[0][0] = 5;
     //printTerminal();
-    int squareSize = 6;
-    ReserveBlock({{33/ 2 - squareSize, 33/ 2 - squareSize}, {33/ 2 + squareSize, 33/ 2 + squareSize}}, 2);
-    PlaceAndMask(2); 
+    ReserveBlock({{33/ 2 - SQUARESIZE, 33/ 2 - SQUARESIZE}, {33/ 2 + SQUARESIZE, 33/ 2 + SQUARESIZE}}, 2);
+    PlaceAndMask(); 
     //evaluatePenaltyScore(matrix);
     draw();
     

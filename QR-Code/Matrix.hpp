@@ -6,6 +6,8 @@
 #include <SDL2/SDL_image.h>
 #include <SDL2/SDL_rect.h>
 
+#define CELLSIZE 10
+#define SQUARESIZE 5
 
 class Matrix
 {
@@ -30,7 +32,7 @@ public:
     void ReserveBlock(std::vector<std::pair<int, int>> vpii, int symbol);
     bool isReserved(int r, int c);
     void reserveZeros(int startRow, int startCol, bool horizontal);
-    void PlaceAndMask(int pattern);
+    void PlaceAndMask();
     int evaluatePenaltyScore(std::vector<std::vector<int>> mat);
     
     void generate();
