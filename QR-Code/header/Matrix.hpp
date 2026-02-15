@@ -6,8 +6,7 @@
 #include <SDL2/SDL_image.h>
 #include <SDL2/SDL_rect.h>
 
-#define CELLSIZE 10
-#define SQUARESIZE 5
+
 
 class Matrix
 {
@@ -17,11 +16,7 @@ private:
     void draw_grid(SDL_Renderer *renderer);
     void PlaceFormatBits(int pattern);
     void Mask(int index);
-    
-public:
-    Matrix(std::string msg);
-    int draw();
-    
+
     void printTerminal();
     void AddFinderPatterns(int startRow, int startCol, int length, bool square);
     void AddSeperators(int startRow, int startCol, int length, bool horizontal);
@@ -34,8 +29,20 @@ public:
     void reserveZeros(int startRow, int startCol, bool horizontal);
     void PlaceAndMask();
     int evaluatePenaltyScore(std::vector<std::vector<int>> mat);
+    int draw();
+
     
-    void generate();
+    void Generate();
+
+
+    const int CELLSIZE = 10;
+    const int SQUARESIZE = 5;
+    
+public:
+    Matrix(std::string msg);
+    
+    
+    void DrawRoundedCorners(SDL_Renderer *renderer);
 };
 
 

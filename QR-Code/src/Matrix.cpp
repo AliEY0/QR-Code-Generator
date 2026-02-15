@@ -1,15 +1,17 @@
-#include "Matrix.hpp"
+#include "../header/Matrix.hpp"
 
+void dfs(int row, int col){
+
+}
 
 void Matrix::printTerminal(){
     int som = 0;
     for(int i = 0; i < 33; i++){
         som+=33;
         for(int j = 0; j < 33; j++)
-            std::cout << matrix[i][j];
+            std::cout << (matrix[i][j]  % 2);
         std::cout << "\n";
     }
-    //std::cout << som << "\n";
 }
 
 void Matrix::AddFinderPatterns(int startRow, int startCol, int length, bool square){
@@ -52,13 +54,13 @@ void Matrix::AddTimingPattern(int length){
         if(i % 2 == 0)
             matrix[6][8 +i] = 9;
         else
-            matrix[6][8 +i] = 2; //4 == 0
+            matrix[6][8 +i] = 2;
     }
     for(int i = 0; i < length; i++){
         if(i % 2 == 0)
             matrix[8+i][6] = 9;
         else
-            matrix[8+i][6] = 2; //4 == 0
+            matrix[8+i][6] = 2; 
     }
 }
 void Matrix::ReserveFormatInfo(int startRow, int startCol, int length, bool horizontal){
@@ -71,10 +73,6 @@ void Matrix::ReserveFormatInfo(int startRow, int startCol, int length, bool hori
     }
 }
 void Matrix::ReserveBlock(std::vector<std::pair<int, int>> vpii, int symbol){
-    //vpii[0] = topleft
-    //vpii[1] = topright
-    //vpii[2] = bottomleft
-    //vpii[3] = bottompright
     int numRows = vpii[1].first - vpii[0].first;
     int numCols = vpii[1].second - vpii[0].second;
 
@@ -84,18 +82,11 @@ void Matrix::ReserveBlock(std::vector<std::pair<int, int>> vpii, int symbol){
         }
     }
     
-    //for(int i = 0; i < )
 }
 
 void Matrix::PlaceBits(int startRow, int startCol){
-
-    //1, 3, 9, 6 -> zwart 
-    //2, 5, 7 -> wit
     bool boven = true;
     int col = startCol;
-
-    
-  
     int index= 0;
     int test = 0;
     while(test < 16){
@@ -125,25 +116,7 @@ void Matrix::PlaceBits(int startRow, int startCol){
         boven = !boven;
         startCol -= 2;
         test++;
-        //std::cout << index << "\n";
     }
-    
-    //startCol-=2;
-    
-    
-
-
-/*
-    for(int i = 0; i < message.size(); i++){
-        for(int i = 0; i < 2; i++){
-            if(boven) {
-                for(int i = startRow)
-            }else{
-
-            }
-        }
-        startCol -= 2;
-    }*/
 }
 
 // Source - https://stackoverflow.com/a/52896870
@@ -166,7 +139,6 @@ SDL_Texture *IMG_LoadTexture(SDL_Renderer *renderer, const char *file)
 void Matrix::draw_grid(SDL_Renderer *renderer) {
     SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
     SDL_RenderClear(renderer);
-    SDL_SetRenderDrawColor(renderer, 0, 0, 0, 0);
     for (int i = 0; i < 33; i++) {
         for (int j = 0; j < 33; j++) {
             SDL_Rect cell = { j * CELLSIZE, i * CELLSIZE, CELLSIZE, CELLSIZE };
@@ -180,10 +152,8 @@ void Matrix::draw_grid(SDL_Renderer *renderer) {
             }
         }
     }
-    //int calcWidth = (int)(((double)5 / (double)(33 * CELLSIZE)) * 100) * 7;
     SDL_Rect image_rect = {((33 / 2) - (SQUARESIZE - 1)) * CELLSIZE , ((33 / 2) - (SQUARESIZE - 1)) * CELLSIZE, (((SQUARESIZE - 1)) * CELLSIZE * 2) , (((SQUARESIZE - 1)) * CELLSIZE * 2)  };
     SDL_RenderCopy(renderer, IMG_LoadTexture(renderer, "Usopp.webp"), nullptr, &image_rect);
-
     SDL_RenderPresent(renderer);
 }
 
@@ -207,6 +177,7 @@ int Matrix::draw() {
         while (SDL_PollEvent(&e)) {
             if (e.type == SDL_QUIT) running = 0;
         }
+        //DrawRoundedCorners(ren);
         draw_grid(ren);          
     }
     SDL_DestroyRenderer(ren);
@@ -426,18 +397,18 @@ int Matrix::evaluatePenaltyScore(std::vector<std::vector<int>> mat){
     */
     return (horizontal + vertical + (tel * 3) + (eleven * 40) + (pen * 10));
 }
-void Matrix::generate(){
+void Matrix::Generate(){
     ReserveBlock({{1, 1}, {6, 6}}, 6);
     ReserveBlock({{1, 26}, {6, 32}}, 6);
     ReserveBlock({{1, 1}, {6, 6}}, 6);
     ReserveBlock({{26, 1}, {32, 6}}, 6);
 
 
-
+    
     AddFinderPatterns(0, 0, 7, false);
     AddFinderPatterns(33- 7,  0, 7, false);
     AddFinderPatterns(0,  33-7, 7, false);
-    
+    //ReserveBlock({{0, 0}, {6, 6}}, 5);
 
     AddFinderPatterns(2, 2, 3, true);
     AddFinderPatterns(28, 2, 3, true);
@@ -473,11 +444,26 @@ void Matrix::generate(){
 }
 
 
+
+void Matrix::DrawRoundedCorners(SDL_Renderer *renderer) {
+    SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
+    SDL_RenderClear(renderer);
+    SDL_Rect cell = {10, 10, CELLSIZE * 10, CELLSIZE * 10 };
+    SDL_SetRenderDrawColor(renderer, 255, 165, 0, 0); 
+    SDL_RenderFillRect(renderer, &cell);
+    
+    
+    SDL_RenderPresent(renderer);
+}
+
 Matrix::Matrix(std::string msg)
 {
     matrix = std::vector<std::vector<int>>(33, std::vector<int>(33, 0));
     message = msg;
-    generate();
+
+    Generate();
+    //draw();
+    
 }
 
 
