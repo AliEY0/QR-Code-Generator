@@ -2,6 +2,7 @@
 #include <string>
 #include <iostream>
 #include <vector>
+#include <ctime>
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_image.h>
 #include <SDL2/SDL_rect.h>
@@ -13,7 +14,7 @@ class Matrix
 private:
     std::string message;
     std::vector<std::vector<int>> matrix;
-    void draw_grid(SDL_Renderer *renderer);
+    void draw_grid(SDL_Renderer *renderer, char* path);
     void PlaceFormatBits(int pattern);
     void Mask(int index);
 
@@ -29,8 +30,9 @@ private:
     void reserveZeros(int startRow, int startCol, bool horizontal);
     void PlaceAndMask();
     int evaluatePenaltyScore(std::vector<std::vector<int>> mat);
-    int draw();
-
+    int draw(char* path);
+    void exportPNG(SDL_Renderer *renderer);
+    
     
     void Generate();
 

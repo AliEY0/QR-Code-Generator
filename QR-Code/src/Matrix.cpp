@@ -136,7 +136,7 @@ SDL_Texture *IMG_LoadTexture(SDL_Renderer *renderer, const char *file)
 
 
 
-void Matrix::draw_grid(SDL_Renderer *renderer) {
+void Matrix::draw_grid(SDL_Renderer *renderer, char* path) {
     SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
     SDL_RenderClear(renderer);
     for (int i = 0; i < 33; i++) {
@@ -153,12 +153,26 @@ void Matrix::draw_grid(SDL_Renderer *renderer) {
         }
     }
     SDL_Rect image_rect = {((33 / 2) - (SQUARESIZE - 1)) * CELLSIZE , ((33 / 2) - (SQUARESIZE - 1)) * CELLSIZE, (((SQUARESIZE - 1)) * CELLSIZE * 2) , (((SQUARESIZE - 1)) * CELLSIZE * 2)  };
-    SDL_RenderCopy(renderer, IMG_LoadTexture(renderer, "Usopp.webp"), nullptr, &image_rect);
+    SDL_RenderCopy(renderer, IMG_LoadTexture(renderer, path), nullptr, &image_rect);
     SDL_RenderPresent(renderer);
 }
 
 
-int Matrix::draw() {
+
+void Matrix::exportPNG(SDL_Renderer *renderer){
+    SDL_Surface *surface = SDL_CreateRGBSurface(0, CELLSIZE * 33, CELLSIZE * 33, 32, 0, 0, 0, 0);
+    // Source - https://stackoverflow.com/q/70633428 
+    // Posted by Unknown people, modified by community. See post 'Timeline' for change history 
+    // Retrieved 2026-02-15, License - CC BY-SA 4.0 
+    if(SDL_RenderReadPixels(renderer, NULL, SDL_PIXELFORMAT_RGBA32, surface->pixels, surface->pitch) != 0){
+        SDL_FreeSurface(surface); 
+        return; 
+    }
+    std::string path = "images/" + std::to_string(std::time(nullptr)) + ".png";
+    IMG_SavePNG(surface, path.c_str());
+
+}
+int Matrix::draw(char* path) {
     if (SDL_Init(SDL_INIT_VIDEO) != 0) {
         printf("SDL_Init Error: %s\n", SDL_GetError());
         return 1;
@@ -178,8 +192,10 @@ int Matrix::draw() {
             if (e.type == SDL_QUIT) running = 0;
         }
         //DrawRoundedCorners(ren);
-        draw_grid(ren);          
+        draw_grid(ren, path);          
     }
+    exportPNG(ren);
+
     SDL_DestroyRenderer(ren);
     SDL_DestroyWindow(win);
     SDL_Quit();
@@ -439,7 +455,8 @@ void Matrix::Generate(){
     ReserveBlock({{33/ 2 - SQUARESIZE, 33/ 2 - SQUARESIZE}, {33/ 2 + SQUARESIZE, 33/ 2 + SQUARESIZE}}, 2);
     PlaceAndMask(); 
     //evaluatePenaltyScore(matrix);
-    draw();
+    //draw("github.png");
+    draw("involved.jfif");
     
 }
 

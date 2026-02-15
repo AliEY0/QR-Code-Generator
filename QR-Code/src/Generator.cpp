@@ -1,6 +1,23 @@
 #include "../header/Generator.hpp"
 #include "../header/LogTables.hpp"
 
+void Generator::CompareStrings(std::string cmp, std::string str){
+    std::cout << "\n";
+    cmp += "0000000";
+    if(cmp == str){
+        std::cout << "hetzelfde\n";
+    }else{
+        std::cout << "niet hetzelfded\n";
+    }
+        
+    for(int i = 0; i < cmp.size(); i++){
+        if(cmp[i] != str[i]){
+            std::cout << "index: " << i << "\n";
+        }
+    }
+}
+
+
 int Generator::convertBin8StringToInt(std::string str){
     int ans = 0;
     for (int i = 0; i < 8; i++) {
