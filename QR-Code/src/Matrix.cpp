@@ -160,7 +160,7 @@ void Matrix::draw_grid(SDL_Renderer *renderer, char* path) {
 
 
 void Matrix::exportPNG(SDL_Renderer *renderer){
-    SDL_Surface *surface = SDL_CreateRGBSurface(0, CELLSIZE * 33, CELLSIZE * 33, 32, 0, 0, 0, 0);
+    SDL_Surface *surface = SDL_CreateRGBSurfaceWithFormat(0, CELLSIZE * 33, CELLSIZE * 33, 32, SDL_PIXELFORMAT_RGBA32);
     // Source - https://stackoverflow.com/q/70633428 
     // Posted by Unknown people, modified by community. See post 'Timeline' for change history 
     // Retrieved 2026-02-15, License - CC BY-SA 4.0 

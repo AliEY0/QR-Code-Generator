@@ -17,7 +17,6 @@ private:
     void draw_grid(SDL_Renderer *renderer, char* path);
     void PlaceFormatBits(int pattern);
     void Mask(int index);
-
     void printTerminal();
     void AddFinderPatterns(int startRow, int startCol, int length, bool square);
     void AddSeperators(int startRow, int startCol, int length, bool horizontal);

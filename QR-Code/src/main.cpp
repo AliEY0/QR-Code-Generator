@@ -13,6 +13,7 @@
 int main() {
     RandomString rndStr {5};
     std::string message = "http://involved-it.be/" + rndStr.generate();
+    
     std::cout << message << " bericht\n";
 
 
