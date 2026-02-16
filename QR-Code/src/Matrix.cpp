@@ -136,7 +136,7 @@ SDL_Texture *IMG_LoadTexture(SDL_Renderer *renderer, const char *file)
 
 
 
-void Matrix::draw_grid(SDL_Renderer *renderer, char* path) {
+void Matrix::draw_grid(SDL_Renderer *renderer) {
     SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
     SDL_RenderClear(renderer);
     for (int i = 0; i < 33; i++) {
@@ -152,8 +152,11 @@ void Matrix::draw_grid(SDL_Renderer *renderer, char* path) {
             }
         }
     }
-    SDL_Rect image_rect = {((33 / 2) - (SQUARESIZE - 1)) * CELLSIZE , ((33 / 2) - (SQUARESIZE - 1)) * CELLSIZE, (((SQUARESIZE - 1)) * CELLSIZE * 2) , (((SQUARESIZE - 1)) * CELLSIZE * 2)  };
-    SDL_RenderCopy(renderer, IMG_LoadTexture(renderer, path), nullptr, &image_rect);
+    if(Ipath.size() >  0){
+        SDL_Rect image_rect = {((33 / 2) - (SQUARESIZE - 1)) * CELLSIZE , ((33 / 2) - (SQUARESIZE - 1)) * CELLSIZE, (((SQUARESIZE - 1)) * CELLSIZE * 2) , (((SQUARESIZE - 1)) * CELLSIZE * 2)  };
+        SDL_RenderCopy(renderer, IMG_LoadTexture(renderer, Ipath.c_str()), nullptr, &image_rect);
+
+    }
     SDL_RenderPresent(renderer);
 }
 
@@ -172,7 +175,7 @@ void Matrix::exportPNG(SDL_Renderer *renderer){
     IMG_SavePNG(surface, path.c_str());
 
 }
-int Matrix::draw(char* path) {
+int Matrix::draw() {
     if (SDL_Init(SDL_INIT_VIDEO) != 0) {
         printf("SDL_Init Error: %s\n", SDL_GetError());
         return 1;
@@ -192,9 +195,10 @@ int Matrix::draw(char* path) {
             if (e.type == SDL_QUIT) running = 0;
         }
         //DrawRoundedCorners(ren);
-        draw_grid(ren, path);          
+        draw_grid(ren);          
     }
-    exportPNG(ren);
+    if(Ipath.size() > 0)
+        exportPNG(ren);
 
     SDL_DestroyRenderer(ren);
     SDL_DestroyWindow(win);
@@ -452,11 +456,14 @@ void Matrix::Generate(){
     
      
     //printTerminal();
-    ReserveBlock({{33/ 2 - SQUARESIZE, 33/ 2 - SQUARESIZE}, {33/ 2 + SQUARESIZE, 33/ 2 + SQUARESIZE}}, 2);
+    if(Ipath.size() > 0)
+        ReserveBlock({{33/ 2 - SQUARESIZE, 33/ 2 - SQUARESIZE}, {33/ 2 + SQUARESIZE, 33/ 2 + SQUARESIZE}}, 2);
     PlaceAndMask(); 
     //evaluatePenaltyScore(matrix);
     //draw("github.png");
-    draw("involved.jfif");
+    //draw("involved.jfif");
+    draw();
+    
     
 }
 
@@ -473,11 +480,13 @@ void Matrix::DrawRoundedCorners(SDL_Renderer *renderer) {
     SDL_RenderPresent(renderer);
 }
 
-Matrix::Matrix(std::string msg)
+Matrix::Matrix(std::string msg, int cellSize, int squareSize, std::string imagePath)
 {
     matrix = std::vector<std::vector<int>>(33, std::vector<int>(33, 0));
     message = msg;
-
+    CELLSIZE = cellSize;
+    SQUARESIZE = squareSize;
+    Ipath = imagePath;
     Generate();
     //draw();
     
