@@ -14,7 +14,6 @@ class Matrix
 private:
     std::string message;
     std::string Ipath;
-    std::vector<std::vector<int>> matrix;
     void draw_grid(SDL_Renderer *renderer);
     void PlaceFormatBits(int pattern);
     void Mask(int index);
@@ -42,7 +41,7 @@ private:
     
 public:
     Matrix(std::string msg, int cellSize, int squareSize, std::string imagePath);
-    
+    std::vector<std::vector<int>> matrix;
     
     void DrawRoundedCorners(SDL_Renderer *renderer);
 };

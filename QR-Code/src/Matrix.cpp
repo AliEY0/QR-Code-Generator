@@ -462,7 +462,7 @@ void Matrix::Generate(){
     //evaluatePenaltyScore(matrix);
     //draw("github.png");
     //draw("involved.jfif");
-    draw();
+    //draw();
     
     
 }
@@ -488,7 +488,7 @@ Matrix::Matrix(std::string msg, int cellSize, int squareSize, std::string imageP
     SQUARESIZE = squareSize;
     Ipath = imagePath;
     Generate();
-    //draw();
+    draw();
     
 }
 
